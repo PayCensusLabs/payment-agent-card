@@ -1,0 +1,26 @@
+# .github/workflows/conformance.yml — drop this into your agent repo to fail
+# CI when your Payment Agent Card conformance regresses below a level.
+name: PAC conformance
+on:
+  schedule:
+    - cron: "0 6 * * *"   # daily
+  workflow_dispatch:
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    env:
+      ENDPOINT_DOMAIN: ""          # set to your endpoint domain
+      MIN_LEVEL: "1"               # fail if conformance < this level (0-4)
+    steps:
+      - name: Check PAC conformance
+        run: |
+          curl -sL -o conformance_check.py \
+            https://raw.githubusercontent.com/PayCensusLabs/payment-agent-card/main/conformance_check.py
+          out=$(python3 conformance_check.py "$ENDPOINT_DOMAIN" --json | tail -1)
+          echo "$out"
+          lvl=$(echo "$out" | python3 -c "import sys,json;print(json.load(sys.stdin)['conformance'] or 0)")
+          if [ "$lvl" -lt "$MIN_LEVEL" ]; then
+            echo "::error::PAC conformance C$lvl < required C$MIN_LEVEL"
+            exit 1
+          fi
