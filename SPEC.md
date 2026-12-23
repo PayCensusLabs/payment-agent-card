@@ -1,4 +1,4 @@
-# Payment Agent Card (PAC) Specification — v0.1
+# Payment Agent Card (PAC) Specification — v0.1.1
 
 **Effective 2026-12-23** · Status: stable draft (RFCs welcome) · Spec of record: https://agent.paycensus.com/spec/
 
@@ -37,7 +37,7 @@ the PayCensus census (`conformance` per row in
 
 | Level | Check | Evidence |
 |---|---|---|
-| **C0** | manifest observed; required fields present | 402 harvest / well-known probe |
+| **C0** | manifest observed; required fields present | 402 harvest / well-known probe / POST /api/submit |
 | **C1** | live-402 OK today (well-formed accepts payload) | daily live probe |
 | **C2** | live payTo is domain-verified **and** signature-proven (bound) | trust verification ladder |
 | **C3** | C2 + zero payTo-drift strikes + probe liveness | drift monitor + probe history |
@@ -45,6 +45,23 @@ the PayCensus census (`conformance` per row in
 
 Rows with no manifest evidence carry `conformance: null` (ranked by PCETS
 behaviour only, no conformance claim).
+
+**Getting listed (machine submission):** publish your manifest, then register
+it with one call —
+
+```bash
+curl -s -X POST https://agent.paycensus.com/api/submit \
+  -H "Content-Type: application/json" \
+  -d '{"domain": "your.domain"}'
+```
+
+No key; 20 submissions/day/IP. The server live-checks `/.well-known/x402.json`
+and queues the domain into the daily 05:20 UTC probe; evidence lands in
+[`endpoint_registry.json`](https://agent.paycensus.com/data/endpoint_registry.json).
+Submission buys visibility, never identity: open submissions carry observed
+payTo evidence with `proven=false` and become rankable only via on-chain
+settlement facts — C2+ and the identity score floor require DNS TXT
+verification.
 
 ## 3. Self-test
 
