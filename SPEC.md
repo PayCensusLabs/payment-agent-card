@@ -70,6 +70,12 @@ Badge for listed endpoints (silent when unlisted):
 
 ## 4. Governance
 
+**No LLM compute (normative scope rule):** the PayCensus platform provides
+zero model inference. Every conformance check, rating and census query is
+deterministic and recomputable on public data; payment agents embed their
+own LLM/compute. The platform sells evidence (verification, monitoring,
+anchored data), never compute.
+
 MIT license · public RFCs via PRs · rules change only with a version bump ·
 every version of the spec and of the conformance datasets is hash-chained
 into the [daily Bitcoin-anchored snapshot](https://paycensus.com/data/anchoring.json).
