@@ -53,6 +53,17 @@ Show your level on your site:
 
 Live conformance per domain: `GET https://agent.paycensus.com/api/grade?domain=example.com` → `"conformance": 0-4 | null`.
 
+## Reference specimen
+
+PayCensus runs the spec's own reference implementation live on its domain:
+a ~100-line, zero-dependency x402 seller agent at
+[`specimen/`](specimen/), serving a real 402 challenge at
+`https://agent.paycensus.com/specimen/hello`, listed in the census through
+the same machine channel everyone uses and labeled `self_owned=true` in the
+registry — we list and score ourselves under the same rules
+([Neutrality Charter](https://agent.paycensus.com/standard.html#charter)).
+It is conformance evidence, not a merchant service.
+
 ## RFCs
 
 Open an issue or PR. Spec changes require a version bump of both this repo and the spec-of-record page (`agent.paycensus.com/spec/`), which is then anchored.
