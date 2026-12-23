@@ -1,0 +1,17 @@
+{
+  "spec": "pac/v0.1",
+  "endpoints": [
+    {
+      "path": "/api/agent/translate",
+      "method": "POST",
+      "price": "0.001",
+      "payTo": "0xYourPaymentAddress",
+      "description": "translate text between languages"
+    }
+  ],
+  "contact": "ops@example.com",
+  "policy_url": "https://example.com/spend-policy.json",
+  "refund_policy": "full refund within 24h on failed calls (declared)",
+  "docs": "https://docs.example.com",
+  "open_source": "https://github.com/example/agent"
+}
