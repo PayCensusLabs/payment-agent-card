@@ -30,6 +30,7 @@ PAC fills that layer. It defines:
 ## Boundaries (deliberate)
 
 - PAC **references** wire protocols, never replaces them: x402 and MPP define how money moves; PAC defines how an agent declares itself and how that is tested.
+- **Zero LLM compute**: PayCensus never provides model inference. Every conformance check and rating is deterministic and recomputable on public data; payment agents embed their own LLM/compute. The platform sells evidence, not compute.
 - Declared fields are **never scored**. Declared vs observed are separate calibers everywhere in the PayCensus stack.
 - Settlement **performance** is rated separately by [PCETS](https://agent.paycensus.com/standard.html) — PAC is eligibility, PCETS is performance.
 - Governance: public RFCs via PRs; every spec version and conformance dataset is hash-chained into the [daily Bitcoin-anchored snapshot](https://paycensus.com/data/anchoring.json). The [Neutrality Charter](https://agent.paycensus.com/standard.html#charter) binds the standard: no paid conformance, full inclusion, protocol first-class.
