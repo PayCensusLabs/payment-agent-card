@@ -17,3 +17,6 @@ Initial release:
 - `conformance_check.py` self-test CLI + GitHub Action snippet.
 - `conformance-badge.js` embed widget.
 - `conformance` field per row in `rank.json` and in `/api/grade` responses.
+- Scope note (same-day): the platform provides **zero LLM compute** —
+  payment agents bring their own model inference; PayCensus sells evidence,
+  never compute.
