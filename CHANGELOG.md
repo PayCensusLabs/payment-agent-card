@@ -20,3 +20,14 @@ Initial release:
 - Scope note (same-day): the platform provides **zero LLM compute** —
   payment agents bring their own model inference; PayCensus sells evidence,
   never compute.
+
+## v0.1.1 — 2026-12-23
+
+- Machine submission channel: `POST https://agent.paycensus.com/api/submit`
+  with `{"domain": "..."}` — the server live-checks `/.well-known/x402.json`
+  and queues the domain into the daily probe (20 submissions/day/IP, no key).
+- Open submissions carry observed payTo evidence (`proven=false`) and become
+  rankable only via on-chain settlement facts; DNS TXT verification remains
+  the sole identity path (C2+).
+- C0 evidence sources now include the submission channel
+  (`402 harvest / well-known probe / POST /api/submit`).
