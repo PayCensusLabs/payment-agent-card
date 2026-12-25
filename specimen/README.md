@@ -26,6 +26,9 @@ The daily probe picks it up; your rows appear in
 and `/api/grade` returns conformance C1 (live-402 verified) once the probe
 sees a live 402.
 
-Boundary: the specimen is conformance evidence, not a merchant service — it
-validates the payment header locally and serves the resource; on-chain
-settlement via a facilitator is a future step. It provides zero LLM compute.
+Boundary: the specimen is conformance evidence, not a merchant service. It
+verifies payments cryptographically (EIP-712 signature recovery plus an
+`eth_call` dry-run of the real USDC `transferWithAuthorization` on Base) and
+returns a verifiable receipt; settlement is payer-broadcast (the
+facilitator-free x402 pattern — adaptors who want seller-side settlement can
+plug in a facilitator such as Coinbase CDP). It provides zero LLM compute.
