@@ -4,6 +4,8 @@
 
 Maintained by [PayCensus](https://paycensus.com) · Spec of record: https://agent.paycensus.com/spec/ · MIT licensed.
 
+**Where it shows up**: per-endpoint `conformance` (C0–C4) appears in the [Agent Trust Rank](https://agent.paycensus.com/) (`rank.json` / `/api/grade`) and in PayCensus's distribution surface — [discover.html](https://agent.paycensus.com/discover.html), `GET /api/discover?min_conformance=2`, MCP tool `agent_discover`. Distribution covers rankable endpoints only — **listed ≠ endorsement** ([Neutrality Charter](https://agent.paycensus.com/standard.html#charter)).
+
 ## Why
 
 Machine-payable endpoints (x402, MPP, future rails) today have:
