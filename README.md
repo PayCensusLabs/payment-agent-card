@@ -73,3 +73,8 @@ Open an issue or PR. Spec changes require a version bump of both this repo and t
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Self-listing & verification
+
+- **Get on the discovery surface**: `POST https://trust.paycensus.com/api/submit` with `{"url": "<your-endpoint>"}` — free, live manifest check; verified endpoints surface in `/data/discovery.json` and `GET /api/discover`.
+- **Trust checkmark**: free domain verification at https://trust.paycensus.com/verify.html — one DNS TXT record (~2 minutes), re-checked daily; verified + proven unlocks PAC conformance C2.
